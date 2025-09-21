@@ -1,0 +1,67 @@
+# PR Review Agent Configuration
+servers:
+  github:
+    enabled: true
+    base_url: "https://api.github.com"
+    token_env: "GITHUB_TOKEN"
+  
+  gitlab:
+    enabled: true
+    base_url: "https://gitlab.com"
+    token_env: "GITLAB_TOKEN"
+  
+  bitbucket:
+    enabled: true
+    base_url: "https://api.bitbucket.org/2.0"
+    token_env: "BITBUCKET_TOKEN"
+
+review:
+  # Code quality checks
+  quality_checks:
+    - "complexity"
+    - "maintainability"
+    - "security"
+    - "style"
+    - "performance"
+  
+  # Scoring weights
+  scoring:
+    complexity: 0.25
+    maintainability: 0.25
+    security: 0.30
+    style: 0.10
+    performance: 0.10
+  
+  # AI integration
+  ai:
+    enabled: true
+    provider: "openai"  # or "anthropic"
+    model: "gpt-4"
+    max_tokens: 2000
+    temperature: 0.3
+
+# Output settings
+output:
+  format: "markdown"
+  include_scores: true
+  include_suggestions: true
+  inline_comments: true
+  
+# File patterns to analyze
+patterns:
+  include:
+    - "*.py"
+    - "*.js"
+    - "*.ts"
+    - "*.java"
+    - "*.cpp"
+    - "*.c"
+    - "*.go"
+    - "*.rs"
+  exclude:
+    - "*.min.js"
+    - "*.bundle.js"
+    - "node_modules/*"
+    - "venv/*"
+    - "__pycache__/*"
+    - "*.pyc"
